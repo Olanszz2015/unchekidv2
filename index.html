@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>V-HACK VIP | Solar System Breacher</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none; /* sleek modern feel */
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(ellipse at 20% 30%, #010b1a, #000000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', 'Segoe UI', 'Orbitron', monospace;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 🌌 cosmic animated background (corona / nebula + moving stars) */
+    .cosmic-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle linear infinite;
+      box-shadow: 0 0 6px cyan;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(1);}
+      50% { opacity: 1; transform: scale(1.2); background: #aaf0ff;}
+      100% { opacity: 0.2; transform: scale(1);}
+    }
+    .nebula {
+      position: absolute;
+      border-radius: 70%;
+      filter: blur(65px);
+      background: radial-gradient(circle, rgba(0,80,150,0.4), rgba(0,0,0,0));
+      animation: drift 28s infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(0%, 0%) scale(1); opacity: 0.6;}
+      100% { transform: translate(8%, 10%) scale(1.3); opacity: 0.9;}
+    }
+    /* garis cahaya planet */
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: linear-gradient(90deg, #fff, #00a6ff);
+      border-radius: 50%;
+      box-shadow: 0 0 12px cyan;
+      animation: shoot linear infinite;
+    }
+    @keyframes shoot {
+      0% { transform: translateX(0) translateY(0); opacity: 1;}
+      100% { transform: translateX(-400px) translateY(200px); opacity: 0;}
+    }
+
+    /* main container aspect 9:16 */
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 100%;
+      max-height: 710px;
+      aspect-ratio: 9 / 16;
+      background: rgba(2, 10, 22, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,255,255,0.1);
+      overflow-y: auto;
+      overflow-x: hidden;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      z-index: 2;
+      scrollbar-width: thin;
+    }
+    .phone-frame::-webkit-scrollbar {
+      width: 4px;
+      background: #001133;
+    }
+    .phone-frame::-webkit-scrollbar-thumb {
+      background: cyan;
+      border-radius: 10px;
+    }
+
+    /* konten utama */
+    .main-container {
+      padding: 20px 18px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* logo login bulat + persegi panjang bayangan merah */
+    .logo-area {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 5px;
+      position: relative;
+    }
+    .logo-persegi {
+      background: radial-gradient(circle, #330000, #1a0000);
+      padding: 8px 20px;
+      border-radius: 19px 6px 19px 6px;
+      box-shadow: 0 0 0 2px #ff4444, 0 0 0 6px rgba(255,0,0,0.4), 0 8px 20px red;
+      transform: rotate(0.5deg);
+    }
+    .logo-video {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid cyan;
+      box-shadow: 0 0 15px #00ccff;
+      background: black;
+    }
+
+    /* button umum */
+    .btn-primary {
+      background: linear-gradient(95deg, #0a1a2f, #021020);
+      border: 1px solid cyan;
+      color: #0ff;
+      padding: 12px;
+      font-weight: bold;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 6px rgba(0,255,255,0.5);
+    }
+    .btn-primary:active { transform: scale(0.97); background: #0a2a4a;}
+
+    input, select {
+      background: #02121fcc;
+      border: 1px solid #2f6f9f;
+      padding: 12px 15px;
+      border-radius: 50px;
+      color: #caf0ff;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+      font-family: monospace;
+    }
+    label {
+      font-size: 0.75rem;
+      color: #8bcbff;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .double-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .small-notif {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #0a0f1ecc;
+      backdrop-filter: blur(12px);
+      border-left: 4px solid cyan;
+      padding: 10px 20px;
+      border-radius: 16px;
+      color: white;
+      z-index: 999;
+      font-size: 0.8rem;
+      font-weight: bold;
+      box-shadow: 0 5px 15px black;
+      animation: slideIn 0.3s ease;
+      pointer-events: none;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(150px); opacity: 0;}
+      to { transform: translateX(0); opacity: 1;}
+    }
+    .loading-overlay {
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: black;
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      backdrop-filter: blur(4px);
+    }
+    .loading-vid {
+      width: 85%;
+      max-width: 300px;
+      border-radius: 30px;
+      box-shadow: 0 0 0 4px red;
+    }
+    .skip-btn {
+      margin-top: 20px;
+      background: #ffaa33;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .menu-utama {
+      background: rgba(0,0,0,0.7);
+      border-radius: 32px;
+      padding: 15px;
+      margin-top: 8px;
+      backdrop-filter: blur(12px);
+    }
+    .web-logo-vid {
+      width: 100%;
+      border-radius: 24px;
+      border: 1px solid cyan;
+      margin-bottom: 12px;
+    }
+    .zombie-text {
+      font-size: 1.9rem;
+      text-align: right;
+      font-weight: 900;
+      background: linear-gradient(45deg, #4eff00, #00b7ff, #ff4d00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 5px #00ff00;
+      animation: melt 3s infinite alternate;
+      letter-spacing: 2px;
+    }
+    @keyframes melt {
+      0% { text-shadow: 2px 0px 0 red; transform: skew(0deg);}
+      100% { text-shadow: -2px 3px 0 orange; transform: skew(2deg);}
+    }
+    .inline-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .channel-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #021524b3;
+      border-radius: 40px;
+      padding: 8px 15px;
+      margin: 5px 0;
+    }
+    .modal-progress {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #010614ee;
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      width: 280px;
+      padding: 25px;
+      text-align: center;
+      z-index: 2200;
+      border: 1px solid cyan;
+      box-shadow: 0 0 30px rgba(0,255,255,0.5);
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #2c2c44;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 10px;
+      background: linear-gradient(90deg, cyan, magenta);
+      border-radius: 10px;
+    }
+    .sound-btn {
+      background: #1a2a3f;
+      padding: 10px;
+      border-radius: 60px;
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    hr {
+      border-color: cyan;
+      margin: 6px 0;
+    }
+    a {
+      text-decoration: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<div class="cosmic-bg" id="cosmicBg"></div>
+<div class="phone-frame" id="appRoot">
+  <!-- dynamic content will be injected -->
+</div>
+
+<script>
+  // assets
+  const ASSETS = {
+    loginVideo: "https://files.catbox.moe/8izoc1.mp4",
+    loadingVideo: "https://files.catbox.moe/mp0920.mp4",
+    soundMp4: "https://files.catbox.moe/vi9hfr.mp4",
+    logoPng: "https://files.catbox.moe/3yjgo9.png",
+    webLogoMp4: "https://files.catbox.moe/8izoc1.mp4"
+  };
+
+  // global audio
+  let audioElement = null;
+  let soundActive = false;
+
+  // state UI saat ini
+  let currentScreen = "login"; // login, menuUtama
+  let loadingActive = false;
+  let progressModal = null;
+  let currentProgressInterval = null;
+
+  // =================== UTILITIES ==================
+  function showNotification(msg, isError = false) {
+    const notif = document.createElement("div");
+    notif.className = "small-notif";
+    notif.style.borderLeftColor = isError ? "#ff4444" : "#0ff";
+    notif.innerHTML = msg;
+    document.body.appendChild(notif);
+    setTimeout(() => notif.remove(), 3000);
+  }
+
+  function removeModal() {
+    if(progressModal && progressModal.parentNode) progressModal.remove();
+    progressModal = null;
+    if(currentProgressInterval) clearInterval(currentProgressInterval);
+  }
+
+  function startProgressModal(titleText, callbackAt100, skipToCallback = false) {
+    if(progressModal) removeModal();
+    const modalDiv = document.createElement("div");
+    modalDiv.className = "modal-progress";
+    modalDiv.innerHTML = `
+      <div style="font-size:1rem;">🚀 ${titleText}</div>
+      <div class="progress-bar"><div class="progress-fill" id="modalFill"></div></div>
+      <div id="modalPercent">0%</div>
+    `;
+    document.body.appendChild(modalDiv);
+    progressModal = modalDiv;
+    let percent = 0;
+    const fillDiv = modalDiv.querySelector("#modalFill");
+    const percentSpan = modalDiv.querySelector("#modalPercent");
+    if(currentProgressInterval) clearInterval(currentProgressInterval);
+    currentProgressInterval = setInterval(() => {
+      percent += Math.floor(Math.random() * 12) + 3;
+      if(percent >= 100) {
+        percent = 100;
+        clearInterval(currentProgressInterval);
+        fillDiv.style.width = "100%";
+        percentSpan.innerText = "100%";
+        setTimeout(() => {
+          removeModal();
+          if(callbackAt100) callbackAt100();
+        }, 500);
+      }
+      fillDiv.style.width = percent + "%";
+      percentSpan.innerText = percent + "%";
+    }, 150);
+    if(skipToCallback) setTimeout(() => {}, 10);
+  }
+
+  // fungsi random message
+  function getRandomResult() {
+    const msgs = ["AKUN FAILED", "AKUN TELAH DI DELATE", "AKUN TERBLOKIR", "AKUN TIDAK TERSEDIA", "AKUN SUCCESSFULLY BREAKED"];
+    return msgs[Math.floor(Math.random() * msgs.length)];
+  }
+
+  // ================ MENU UTAMA RENDER =============
+  function renderMenuUtama() {
+    const container = document.getElementById("appRoot");
+    container.innerHTML = `
+      <div class="main-container">
+        <video src="${ASSETS.webLogoMp4}" autoplay loop muted playsinline class="web-logo-vid" style="border-radius:24px;"></video>
+        <div class="zombie-text">V-HACK VIP 🧟‍♂️</div>
+        
+        <div class="form-group">
+          <label>📧 MASUKAN GMAIL</label>
+          <input type="email" id="gmailInput" placeholder="contoh : Olansze43@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>🔒 MASUKAN PASSWORD</label>
+          <input type="password" id="passInput" placeholder="×××××">
+        </div>
+        <div class="form-group">
+          <label>🌐 MASUKAN IP KORBAN</label>
+          <input type="text" id="ipInput" placeholder="×××.××.××.××">
+        </div>
+        <div class="form-group">
+          <label>🏙️ MASUKAN KOTA KORBAN (contoh: Badung 21)</label>
+          <input type="text" id="kotaInput" placeholder="Badung 84">
+        </div>
+        <div class="double-buttons">
+          <button class="btn-primary" id="btnGoogle">GOGGLE 🧨</button>
+          <button class="btn-primary" id="btnFacebook">FACEBOOK 🔥</button>
+        </div>
+        <div class="form-group">
+          <label>🌍 MASUKAN NEGARA</label>
+          <input type="text" id="negaraInput" placeholder="Indonesian">
+        </div>
+        <button class="btn-primary" id="btnLanjut">🚀 LANJUT</button>
+        
+        <div class="sound-btn" id="soundRimexBtn">🎶 SOUND RIMEX 🎶  (OFF)</div>
+        
+        <div class="channel-row">
+          <img src="${ASSETS.logoPng}" class="inline-icon"><a href="https://whatsapp.com/channel/0029Vb8H6RtICVfd4oZAqL42" target="_blank">📢 CHANNEL</a>
+        </div>
+        <div class="channel-row">
+          <img src="${ASSETS.logoPng}" class="inline-icon"><a href="https://wa.me/628212036038" target="_blank">💬 WHATSAPP</a>
+        </div>
+        <div class="channel-row">
+          ✉️ <a href="https://t.me/Alyaakiding" target="_blank">CONTACT TELEGRAM</a>
+        </div>
+      </div>
+    `;
+    attachMenuEvents();
+  }
+
+  function validateMenuFields() {
+    let valid = true;
+    const gmail = document.getElementById("gmailInput").value.trim();
+    const pass = document.getElementById("passInput").value.trim();
+    const ip = document.getElementById("ipInput").value.trim();
+    const kota = document.getElementById("kotaInput").value.trim();
+    const negara = document.getElementById("negaraInput").value.trim();
+    if(!gmail) { showNotifRed("⚠️ MASUKAN EMAIL TERLEBIH DAHULU"); document.getElementById("gmailInput").style.border="2px solid red"; valid=false; }
+    else document.getElementById("gmailInput").style.border="";
+    if(!pass) { showNotifRed("⚠️ MASUKAN PASSWORD TERLEBIH DAHULU"); document.getElementById("passInput").style.border="2px solid red"; valid=false; }
+    else document.getElementById("passInput").style.border="";
+    if(!ip) { showNotifRed("⚠️ MASUKAN IP TERLEBIH DAHULU"); document.getElementById("ipInput").style.border="2px solid red"; valid=false; }
+    else document.getElementById("ipInput").style.border="";
+    if(!kota) { showNotifRed("⚠️ MASUKAN KOTA TERLEBIH DAHULU"); document.getElementById("kotaInput").style.border="2px solid red"; valid=false; }
+    else document.getElementById("kotaInput").style.border="";
+    if(!negara) { showNotifRed("⚠️ MASUKAN NEGARA TARGET TERLEBIH DAHULU"); document.getElementById("negaraInput").style.border="2px solid red"; valid=false; }
+    else document.getElementById("negaraInput").style.border="";
+    return valid;
+  }
+
+  function showNotifRed(msg) {
+    showNotification(msg, true);
+  }
+
+  let selectedPlatform = "";
+  function attachMenuEvents() {
+    document.getElementById("btnGoogle")?.addEventListener("click",()=>triggerPlatform("GOGGLE"));
+    document.getElementById("btnFacebook")?.addEventListener("click",()=>triggerPlatform("FACEBOOK"));
+    document.getElementById("btnLanjut")?.addEventListener("click",()=>{
+      if(!validateMenuFields()) return;
+      if(!selectedPlatform) {
+        showNotification("⚠️ Pilih salah satu: GOGGLE atau FACEBOOK dulu!", true);
+        return;
+      }
+      startProgressModal("SABAR SEDANG LOADING 🚀", ()=>{
+        const randomMsg = getRandomResult();
+        showNotification(randomMsg, false);
+      });
+    });
+    document.getElementById("soundRimexBtn")?.addEventListener("click", toggleSound);
+    updateSoundButtonText();
+  }
+
+  function triggerPlatform(platform) {
+    selectedPlatform = platform;
+    // notifikasi pojok kanan progress 0% sampai 100% PLEASE WAIT
+    let percent = 0;
+    const notifDiv = document.createElement("div");
+    notifDiv.className = "small-notif";
+    notifDiv.style.width = "200px";
+    notifDiv.innerHTML = `<span id="progressTextPlatform">PLEASE WAIT ⚠️ 0%</span>`;
+    document.body.appendChild(notifDiv);
+    const interval = setInterval(()=>{
+      percent += Math.floor(Math.random()*15)+5;
+      if(percent>=100){
+        percent=100;
+        clearInterval(interval);
+        notifDiv.innerHTML = `<span>SUCCEED ✅ 100%</span>`;
+        setTimeout(()=>notifDiv.remove(),2000);
+      }
+      const span = notifDiv.querySelector("#progressTextPlatform");
+      if(span) span.innerText = `PLEASE WAIT ⚠️ ${percent}%`;
+      else if(notifDiv) notifDiv.innerHTML = `<span>PLEASE WAIT ⚠️ ${percent}%</span>`;
+    }, 120);
+  }
+
+  function toggleSound() {
+    if(!audioElement) {
+      audioElement = new Audio(ASSETS.soundMp4);
+      audioElement.loop = true;
+    }
+    if(soundActive) {
+      audioElement.pause();
+      soundActive = false;
+      showNotification("MUSIC SUCCESSFULLY TURNED OFF 🔴", false);
+    } else {
+      audioElement.play().catch(e=>console.log("autoplay blocked"));
+      soundActive = true;
+      showNotification("MUSIC SUCCESSFULLY ACTIVATED 🟢", false);
+    }
+    updateSoundButtonText();
+  }
+
+  function updateSoundButtonText() {
+    const btn = document.getElementById("soundRimexBtn");
+    if(btn) btn.innerHTML = soundActive ? "🎶 SOUND RIMEX 🎶  (ON)" : "🎶 SOUND RIMEX 🎶  (OFF)";
+  }
+
+  // ================ LOADING SCREEN + MENU UTAMA AFTER LOGIN =========
+  function showLoadingAndGotoMenu() {
+    if(loadingActive) return;
+    loadingActive = true;
+    const loadingDiv = document.createElement("div");
+    loadingDiv.className = "loading-overlay";
+    loadingDiv.id = "loadingLayer";
+    loadingDiv.innerHTML = `
+      <video src="${ASSETS.loadingVideo}" autoplay muted playsinline class="loading-vid" id="loadingVid"></video>
+      <div class="skip-btn" id="skipLoadingBtn">LEWATI 🚀</div>
+    `;
+    document.body.appendChild(loadingDiv);
+    const vidLoad = loadingDiv.querySelector("#loadingVid");
+    let finished = false;
+    function goToMenu() {
+      if(finished) return;
+      finished = true;
+      if(loadingDiv) loadingDiv.remove();
+      loadingActive = false;
+      currentScreen = "menuUtama";
+      renderMenuUtama();
+    }
+    vidLoad.addEventListener("ended", ()=>goToMenu());
+    document.getElementById("skipLoadingBtn").addEventListener("click", ()=>{
+      if(vidLoad) vidLoad.pause();
+      goToMenu();
+    });
+    setTimeout(()=>{ if(!finished) goToMenu(); }, 12000);
+  }
+
+  // ================ HALAMAN LOGIN AWAL ==============
+  function renderLoginScreen() {
+    const container = document.getElementById("appRoot");
+    container.innerHTML = `
+      <div class="main-container">
+        <div class="logo-area">
+          <div class="logo-persegi">
+            <video src="${ASSETS.loginVideo}" autoplay loop muted playsinline class="logo-video"></video>
+          </div>
+        </div>
+        <button class="btn-primary" id="btnMasukLogin">🚀 MASUK</button>
+        <div class="channel-row" style="justify-content:center; margin-top:20px;">
+          <img src="${ASSETS.logoPng}" class="inline-icon"><a href="https://whatsapp.com/channel/0029Vb8H6RtICVfd4oZAqL42" target="_blank">CHANNEL</a>
+        </div>
+        <div class="channel-row" style="justify-content:center;">
+          <img src="${ASSETS.logoPng}" class="inline-icon"><a href="https://wa.me/628212036038" target="_blank">WHATSAPP</a>
+        </div>
+        <div class="channel-row" style="justify-content:center;">
+          ✉️ <a href="https://t.me/Alyaakiding" target="_blank">CONTACT</a>
+        </div>
+      </div>
+    `;
+    document.getElementById("btnMasukLogin")?.addEventListener("click", (e)=>{
+      // loading screen muncul
+      showLoadingAndGotoMenu();
+    });
+  }
+
+  // generate background moving cosmic (corona dan bintang)
+  function initCosmicBackground() {
+    const bgDiv = document.getElementById("cosmicBg");
+    for(let i=0;i<150;i++) {
+      const star = document.createElement("div");
+      star.classList.add("star");
+      const size = Math.random() * 3 + 1;
+      star.style.width = size+"px";
